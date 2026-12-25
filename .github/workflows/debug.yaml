@@ -33,5 +33,10 @@ jobs:
           r-version: ${{ matrix.config.r }}
           use-public-rspm: true
 
-      - name: Setup tmate session
-        uses: mxschmitt/action-tmate@HEAD
+      - name: Setup upterm session
+        uses: owenthereal/action-upterm@v2
+        timeout-minutes: 30
+        with:
+          limit-access-to-actor: true
+          allow-exec: true
+          wait-timeout-minutes: 10
